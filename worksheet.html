@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>My Grades • Student worksheet</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #e8eeee;
+      color: #10273d;
+      font:
+        11.5pt/1.4 Arial,
+        sans-serif;
+      margin: 0;
+    }
+    section {
+      max-width: 210mm;
+      min-height: 297mm;
+      padding: 16mm;
+      margin: 14px auto;
+      background: white;
+    }
+    header {
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #09655b;
+      border-bottom: 2px solid #09655b;
+      padding-bottom: 7px;
+    }
+    h1 {
+      font-size: 23pt;
+      line-height: 1.12;
+      margin: 8mm 0 4mm;
+    }
+    h2 {
+      font-size: 14pt;
+      margin: 6mm 0 2mm;
+    }
+    p {
+      margin: 2mm 0 3mm;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+    }
+    th,
+    td {
+      border: 1px solid #acbcc4;
+      text-align: left;
+      padding: 2mm 3mm;
+      vertical-align: top;
+    }
+    th {
+      background: #ecf3f5;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      border: 1px solid #9aafb9;
+      font: 11pt/1.4 Arial;
+      padding: 2mm;
+      resize: vertical;
+      background: white;
+      color: #122b45;
+    }
+    td textarea {
+      border: 0;
+      padding: 0;
+    }
+    small {
+      color: #385569;
+    }
+    input {
+      border: 0;
+      border-bottom: 1px solid #768c99;
+      padding: 2mm;
+      font-size: 11pt;
+      width: 36%;
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      section {
+        min-height: 0;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        break-after: page;
+      }
+      section:last-child {
+        break-after: auto;
+      }
+      textarea {
+        resize: none;
+      }
+    }
+  </style>
+  <section>
+    <header>
+      FPTU &nbsp; / &nbsp; SAST AND SECURE CODING &nbsp; / &nbsp; 1 OF 2
+    </header>
+    <h1>Would you approve My Grades?</h1>
+    <label>Pair <input aria-label="First partner" /></label> and
+    <input aria-label="Second partner" />
+    <p>
+      Students may see only their own grades for the selected term. The one
+      passing test checks whether An’s results for FA26 contain NWC204 with a
+      score of 8.5.
+    </p>
+    <h2>First vote</h2>
+    <p>Would you approve the change now? Explain your vote in one sentence.</p>
+    <textarea aria-label="Initial vote" rows="2"></textarea>
+    <h2>Two alerts, one severity</h2>
+    <p>
+      Take 10 minutes. These fictional reports use the same rule,
+      class.sql-concat. Both warn that external data may be part of the SQL
+      text.
+    </p>
+    <table>
+      <tr>
+        <th>Report</th>
+        <th>Context from the team</th>
+      </tr>
+      <tr>
+        <td>A. Grades, line 18</td>
+        <td>
+          The developer appends the term selected in the form directly to the
+          SQL text.
+        </td>
+      </tr>
+      <tr>
+        <td>B. GradeSummary, line 32</td>
+        <td>
+          The developer joins two fixed SQL fragments. All variable values are
+          bound separately.
+        </td>
+      </tr>
+    </table>
+    <p>
+      For each report, request a change, explain a false positive or ask for
+      more information. Cite one fact and propose a next step.
+    </p>
+    <h2>A. Decision and evidence</h2>
+    <textarea aria-label="Decision A" rows="3"></textarea>
+    <h2>B. Decision and evidence</h2>
+    <textarea aria-label="Decision B" rows="3"></textarea>
+    <h2>Discussion</h2>
+    <p>What would remain unproven if the SQL alert disappeared?</p>
+    <textarea aria-label="Discussion" rows="2"></textarea>
+  </section>
+  <section>
+    <header>
+      FPTU &nbsp; / &nbsp; SAST AND SECURE CODING &nbsp; / &nbsp; 2 OF 2
+    </header>
+    <h1>Which rows should the server return?</h1>
+    <p>
+      An is SV01 and Binh is SV02. The server has a verified session with the
+      student ID and role. The student chooses FA26 or SU26. Return only courses
+      and scores. Deny unauthorized requests and reject unknown terms.
+    </p>
+    <table>
+      <tr>
+        <th>student_id</th>
+        <th>term</th>
+        <th>course</th>
+        <th>score</th>
+      </tr>
+      <tr>
+        <td>SV01</td>
+        <td>FA26</td>
+        <td>NWC204</td>
+        <td>8.5</td>
+      </tr>
+      <tr>
+        <td>SV02</td>
+        <td>FA26</td>
+        <td>NWC204</td>
+        <td>6.0</td>
+      </tr>
+      <tr>
+        <td>SV01</td>
+        <td>SU26</td>
+        <td>PRF192</td>
+        <td>7.0</td>
+      </tr>
+    </table>
+    <h2>Write pseudocode together</h2>
+    <p>
+      Spend 5 minutes choosing trusted inputs and 10 minutes writing the access
+      decision, validation, query and binding order.
+    </p>
+    <textarea aria-label="Pseudocode" rows="6"></textarea>
+    <h2>Switch roles and specify three tests</h2>
+    <p>
+      Take 10 minutes. Include the status and every row in the expected
+      response.
+    </p>
+    <table>
+      <tr>
+        <th>Session and term</th>
+        <th>Exact response</th>
+        <th>What would this catch?</th>
+      </tr>
+      <tr>
+        <td>An, FA26</td>
+        <td><textarea aria-label="An response" rows="2"></textarea></td>
+        <td><textarea aria-label="An explanation" rows="2"></textarea></td>
+      </tr>
+      <tr>
+        <td>Binh, FA26</td>
+        <td><textarea aria-label="Binh response" rows="2"></textarea></td>
+        <td><textarea aria-label="Binh explanation" rows="2"></textarea></td>
+      </tr>
+      <tr>
+        <td>Signed out, FA26</td>
+        <td><textarea aria-label="Signed out response" rows="2"></textarea></td>
+        <td>
+          <textarea aria-label="Signed out explanation" rows="2"></textarea>
+        </td>
+      </tr>
+    </table>
+    <h2>Peer review and final vote</h2>
+    <p>
+      Spend 15 minutes reviewing another pair’s work. Cite one line or test. Did
+      your vote change?
+    </p>
+    <textarea aria-label="Final vote" rows="3"></textarea>
+    <small
+      >Use fictional data only. Print or save a PDF before closing. This
+      worksheet does not store answers.</small
+    >
+  </section>
+</html>

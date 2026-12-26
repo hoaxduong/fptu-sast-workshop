@@ -2,7 +2,11 @@
 
 A 120-minute workshop for FPT University. Review a change to **My Grades** and decide whether the evidence is enough to approve it. All names and records are fictional.
 
+[Feature PR](https://github.com/hoaxduong/fptu-sast-workshop/pull/1) · [Review PR](https://github.com/hoaxduong/fptu-sast-workshop/pull/2) · [Workshop runs](https://github.com/hoaxduong/fptu-sast-workshop/actions/workflows/workshop.yml)
+
 ### Run the workshop
+
+Print **worksheet.html** double-sided or let pairs fill it in locally and print to PDF. Answers only stay in the current tab.
 
 1. Start with the [feature PR](https://github.com/hoaxduong/fptu-sast-workshop/pull/1). Read the diff and vote before opening the job summaries.
 2. Open **Checks**. Compare the Semgrep notice with the behavior that the test actually asserts.
@@ -40,6 +44,6 @@ VS Code offers the workshop tasks under **Terminal → Run Task**. The extension
 
 The local Semgrep rule recognizes one approved call form in grades.py. A matching line earns an informational annotation. A renamed variable can change this result. The rule does not evaluate the source of the identity or establish authorization. Ruff checks code quality and formatting. Unit tests check only the cases they state.
 
-GitHub Actions runs on PR changes. Read the two job summaries after voting. The workflow needs no secrets or external grade database.
+GitHub Actions runs on PR changes. For a manual rerun, select demo/grades or demo/review in the workflow branch menu. Read the two job summaries after voting. The workflow needs no secrets or external grade database.
 
 [Instructor runbook](INSTRUCTOR.md) · [Semgrep results](https://docs.semgrep.dev/semgrep-appsec-platform/json-and-sarif) · [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [SQLite placeholders](https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries)
