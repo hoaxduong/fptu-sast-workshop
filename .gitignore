@@ -6,3 +6,4 @@ __pycache__/
 instance/
 *.sarif
 .DS_Store
+cookies.txt

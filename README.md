@@ -1,49 +1,51 @@
-# SAST and Secure Coding
+# SAST and Secure Coding Workshop
 
-A 120-minute workshop for FPT University. Review a change to **My Grades** and decide whether the evidence is enough to approve it. All names and records are fictional.
+A small Flask student portal and ten pull requests. Each PR adds a believable feature, and Semgrep, CodeQL and SonarQube Cloud scan it for real. The class compares what the tools report with what the code does. All people and grades are fictional.
 
-[Feature PR](https://github.com/hoaxduong/fptu-sast-workshop/pull/1) · [Review PR](https://github.com/hoaxduong/fptu-sast-workshop/pull/2) · [Workshop runs](https://github.com/hoaxduong/fptu-sast-workshop/actions/workflows/workshop.yml)
+> [!WARNING]
+> The lesson PRs contain working vulnerabilities. Keep them open and unmerged, and never deploy them.
 
-### Run the workshop
+## The lessons
 
-Print **worksheet.html** double-sided or let pairs fill it in locally and print to PDF. Answers only stay in the current tab.
+| PR | Topic | Semgrep | CodeQL | SonarQube |
+| --- | --- | --- | --- | --- |
+| [#7](https://github.com/hoaxduong/fptu-sast-workshop/pull/7) | SQL injection in one function | Found | Found | Found |
+| [#8](https://github.com/hoaxduong/fptu-sast-workshop/pull/8) | SQL injection across two files | **Missed** | Found | Found |
+| [#9](https://github.com/hoaxduong/fptu-sast-workshop/pull/9) | Safe dynamic SQL | **False alarm** | Quiet | Quiet |
+| [#10](https://github.com/hoaxduong/fptu-sast-workshop/pull/10) | Path traversal, missing sign-in | Found both | Path only | Path only |
+| [#11](https://github.com/hoaxduong/fptu-sast-workshop/pull/11) | Command injection | Found | Found | Found |
+| [#12](https://github.com/hoaxduong/fptu-sast-workshop/pull/12) | Template injection and XSS | Found both | Template only | Template only |
+| [#13](https://github.com/hoaxduong/fptu-sast-workshop/pull/13) | Weak hash, password in code, debug mode, weak random | Partial | Partial | Partial |
+| [#14](https://github.com/hoaxduong/fptu-sast-workshop/pull/14) | Reading another student's grades | **Missed** | **Missed** | **Missed** |
+| [#15](https://github.com/hoaxduong/fptu-sast-workshop/pull/15) | Script injection in GitHub Actions | Found | Found | Found |
+| [#16](https://github.com/hoaxduong/fptu-sast-workshop/pull/16) | Unsafe deserialization, then the fix | **Missed** | Found, then fixed | Found, then fixed |
 
-1. Start with the [feature PR](https://github.com/hoaxduong/fptu-sast-workshop/pull/1). Read the diff and vote before opening the job summaries.
-2. Open **Checks**. Compare the Semgrep notice with the behavior that the test actually asserts.
-3. Open [the review PR](https://github.com/hoaxduong/fptu-sast-workshop/pull/2) after the class has proposed its own tests. This PR builds on the first one. Leave both open so the exercise can be repeated.
-4. Open **demo.html** locally. The two alerts in tab 2 are fictional. Tab 3 compares fixed results. Tab 4 simulates the server contract in the browser.
+The unit tests pass on every PR. Results were recorded on 26 December 2026 and can change when the tools update their rules.
 
-### Run locally
+## Where to read next
 
-Use Python 3.11 or newer. The demo, SQLite database and unit tests need no external services. Use the branch selector or the commands below in a clone.
+- [Reading the results](docs/reading-results.md): how each tool works and where its report appears
+- [Lesson answers](docs/lessons.md): exploit, results and fix for each PR (spoilers)
+- [Instructor guide](docs/instructor.md): session plan and preparation
 
-```sh
-git switch demo/grades
-python3 -m unittest -v
-python3 compare.py
-git switch demo/review
-python3 -m unittest -v
-```
+## Run it locally
 
-On the review branch, run `python3 walkthrough.py` to see the actual in-memory SQLite results. The main branch contains the materials and fixtures. The implementation lives in the PRs.
-
-### Optional local tooling
-
-On macOS or Linux with Python 3.12, from either PR branch:
+Use Python 3.12 on macOS or Linux.
 
 ```sh
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-dev.txt
-.venv/bin/ruff check .
-.venv/bin/python tools/evidence.py
+. .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+flask --app portal run
 ```
 
-VS Code offers the workshop tasks under **Terminal → Run Task**. The extension recommendations include SonarQube for IDE for discussing rule descriptions. No cloud account is required for the exercises.
+Open http://127.0.0.1:5000/login and sign in as `SV01` or `SV02` (students) or `GV01` (lecturer). The password is the same as the ID.
 
-### What a green check means
+Scan the code with the same rules as CI:
 
-The local Semgrep rule recognizes one approved call form in grades.py. A matching line earns an informational annotation. A renamed variable can change this result. The rule does not evaluate the source of the identity or establish authorization. Ruff checks code quality and formatting. Unit tests check only the cases they state.
+```sh
+semgrep scan --metrics=off --config p/python --config p/flask --config p/github-actions --config .semgrep/
+```
 
-GitHub Actions runs on PR changes. For a manual rerun, select demo/grades or demo/review in the workflow branch menu. Read the two job summaries after voting. The workflow needs no secrets or external grade database.
-
-[Instructor runbook](INSTRUCTOR.md) · [Semgrep results](https://docs.semgrep.dev/semgrep-appsec-platform/json-and-sarif) · [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [SQLite placeholders](https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries)
+To try a lesson, switch to its branch, for example `git switch lesson/01-student-search`.
