@@ -1,0 +1,19 @@
+name: Greet new issues
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  greet:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Log the title
+        run: echo "New issue - ${{ github.event.issue.title }}"
+      - name: Reply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: gh issue comment "$ISSUE_URL" --body "Thanks, a lecturer will reply soon."
