@@ -23,3 +23,39 @@ def my_grades(
     student_id = session.student_id
     rows = db.execute(GRADES_SQL, (student_id, term)).fetchall()
     return [(course, float(int(score))) for course, score in rows]
+
+
+def term_summary(grades: list[tuple[str, float]]) -> str:
+    """Summarize course results using the workshop's ten-point scale."""
+    if not grades:
+        return "No grades available."
+
+    lines = []
+    total = 0.0
+    passed = 0
+    for course, score in grades:
+        if score >= 5:
+            passed += 1
+            if score >= 8:
+                if score >= 9:
+                    label = "Excellent"
+                else:
+                    label = "Very good"
+            else:
+                if score >= 7:
+                    label = "Good"
+                else:
+                    label = "Pass"
+        else:
+            if score >= 4:
+                label = "Below pass mark"
+            else:
+                label = "Needs support"
+        total += score
+        lines.append(f"{course} | {score:.1f} | {label}")
+
+    lines.append(f"Average score | {total / len(grades):.1f}")
+    lines.append(f"Courses passed | {passed}/{len(grades)}")
+    if passed < len(grades):
+        lines.append("Review the courses below the pass mark.")
+    return "\n".join(lines)
