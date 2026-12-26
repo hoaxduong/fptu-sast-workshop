@@ -12,6 +12,13 @@ class Session:
     role: str = "student"
 
 
+@dataclass(frozen=True)
+class AdvisorSession:
+    """An advisor identity verified by the server."""
+
+    advisor_id: str
+
+
 AN = Session("SV01")
 BINH = Session("SV02")
 
@@ -28,5 +35,17 @@ def gradebook():
             ("SV02", "FA26", "NWC204", 6.0),
             ("SV01", "SU26", "PRF192", 7.0),
         ],
+    )
+    db.execute(
+        """CREATE TABLE advisor_assignments (
+            advisor_id TEXT NOT NULL,
+            student_id TEXT NOT NULL,
+            term TEXT NOT NULL,
+            PRIMARY KEY (advisor_id, student_id, term)
+        )"""
+    )
+    db.execute(
+        "INSERT INTO advisor_assignments VALUES (?, ?, ?)",
+        ("ADV01", AN.student_id, "FA26"),
     )
     return db
