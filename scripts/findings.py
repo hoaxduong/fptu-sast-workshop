@@ -1,4 +1,4 @@
-"""Print what Semgrep, CodeQL and SonarQube Cloud report on each lesson PR.
+"""Print what Semgrep, CodeQL and SonarQube Cloud report on each demo PR.
 
 Needs the GitHub CLI, signed in to an account with write access to the repo.
 Usage: python3 scripts/findings.py [PR number ...]

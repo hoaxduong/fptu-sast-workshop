@@ -1,11 +1,11 @@
-# SAST and Secure Coding Workshop
+# SAST and Secure Coding Demo
 
-A small Flask student portal and ten pull requests. Each PR adds a believable feature, and Semgrep, CodeQL and SonarQube Cloud scan it for real. The class compares what the tools report with what the code does. All people and grades are fictional.
+A small Flask student portal and ten pull requests. Each PR adds a believable feature, and Semgrep, CodeQL and SonarQube Cloud scan it for real. Each PR description shows how to trigger the flaw, what the tools report and what that means. All people and grades are fictional.
 
 > [!WARNING]
-> The lesson PRs contain working vulnerabilities. Keep them open and unmerged, and never deploy them.
+> The demo PRs contain working vulnerabilities. Keep them open and unmerged, and never deploy them.
 
-## The lessons
+## The demos
 
 | PR | Topic | Semgrep | CodeQL | SonarQube |
 | --- | --- | --- | --- | --- |
@@ -22,11 +22,7 @@ A small Flask student portal and ten pull requests. Each PR adds a believable fe
 
 The unit tests pass on every PR. Results were recorded on 26 December 2026 and can change when the tools update their rules.
 
-## Where to read next
-
-- [Reading the results](docs/reading-results.md): how each tool works and where its report appears
-- [Lesson answers](docs/lessons.md): exploit, results and fix for each PR (spoilers)
-- [Instructor guide](docs/instructor.md): session plan and preparation
+New to these tools? Start with [Reading the results](docs/reading-results.md): how each one works and how to read its report.
 
 ## Run it locally
 
@@ -48,4 +44,10 @@ Scan the code with the same rules as CI:
 semgrep scan --metrics=off --config p/python --config p/flask --config p/github-actions --config .semgrep/
 ```
 
-To try a lesson, switch to its branch, for example `git switch lesson/01-student-search`.
+To try a demo, switch to its branch, for example `git switch lesson/01-student-search`.
+
+## Presenting
+
+- Run `python3 scripts/findings.py` beforehand to see the current results of every PR. It needs the GitHub CLI, signed in with write access.
+- Show the full code scanning alerts, including **Show paths**, from an account with write access. Other visitors see only the checks, the annotations and the SonarQube project.
+- For a short demo, use #7 (all tools agree), #8 (one misses), #9 (false alarm), #14 (all miss) and #16 (before and after the fix).
