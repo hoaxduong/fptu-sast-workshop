@@ -46,8 +46,4 @@ semgrep scan --metrics=off --config p/python --config p/flask --config p/github-
 
 To try a demo, switch to its branch, for example `git switch lesson/01-student-search`.
 
-## Presenting
-
-- Run `python3 scripts/findings.py` beforehand to see the current results of every PR. It needs the GitHub CLI, signed in with write access.
-- Show the full code scanning alerts, including **Show paths**, from an account with write access. Other visitors see only the checks, the annotations and the SonarQube project.
-- For a short demo, use #7 (all tools agree), #8 (one misses), #9 (false alarm), #14 (all miss) and #16 (before and after the fix).
+To list the current findings on every PR, run `python3 scripts/findings.py`. It needs the GitHub CLI, signed in with write access.
