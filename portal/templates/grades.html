@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My grades{% endblock %}
+{% block content %}
+<h1>My grades</h1>
+<table>
+  <caption>Scores by term</caption>
+  <thead>
+    <tr><th scope="col">Term</th><th scope="col">Course</th><th scope="col">Score</th></tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr><td>{{ row.term }}</td><td>{{ row.course }}</td><td>{{ row.score }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

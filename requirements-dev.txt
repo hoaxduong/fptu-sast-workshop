@@ -1,4 +1,4 @@
-# Semgrep 1.136 imports pkg_resources on Python 3.12.
-setuptools==80.9.0
-semgrep==1.136.0
-ruff==0.12.11
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.8
+semgrep==1.190.0

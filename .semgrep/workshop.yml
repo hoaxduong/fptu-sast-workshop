@@ -1,6 +1,0 @@
-rules:
-  - id: bound-grade-query
-    languages: [python]
-    severity: INFO
-    message: The grade query passes student ID and term as separate values. Check the result contract in the tests.
-    pattern: db.execute(GRADES_SQL, (student_id, term))

@@ -1,0 +1,28 @@
+# Project-specific rules. The public rule packs cannot know these conventions.
+rules:
+  - id: portal-route-missing-login
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Route "$FUNC" has no @login_required. Every portal route outside auth.py
+      must require a signed-in user.
+    metadata:
+      cwe: "CWE-306: Missing Authentication for Critical Function"
+      category: security
+    paths:
+      include: [/portal]
+      exclude: [/portal/auth.py]
+    patterns:
+      - pattern: |
+          @$BP.$METHOD(...)
+          def $FUNC(...):
+              ...
+      - pattern-not: |
+          @$BP.$METHOD(...)
+          @login_required
+          def $FUNC(...):
+              ...
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(route|get|post|put|patch|delete)$
+      - focus-metavariable: $FUNC

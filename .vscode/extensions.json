@@ -1,7 +1,8 @@
 {
   "recommendations": [
     "ms-python.python",
-    "charliermarsh.ruff",
-    "SonarSource.sonarlint-vscode"
+    "SonarSource.sonarlint-vscode",
+    "semgrep.semgrep",
+    "GitHub.vscode-codeql"
   ]
 }
