@@ -1,7 +1,6 @@
 """Import a gradebook that was exported from another campus."""
 
-import base64
-import pickle
+import json
 
 from flask import Blueprint, abort, jsonify, request, session
 
@@ -15,5 +14,10 @@ bp = Blueprint("imports", __name__)
 def import_grades():
     if session["role"] != "lecturer":
         abort(403)
-    rows = pickle.loads(base64.b64decode(request.form["gradebook"]))
+    try:
+        rows = json.loads(request.form["gradebook"])
+    except ValueError:
+        abort(400)
+    if not isinstance(rows, list):
+        abort(400)
     return jsonify(imported=len(rows))
