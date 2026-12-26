@@ -1,43 +1,462 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Grades • SAST and Secure Coding</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#10233a;font:20px/1.48 Arial,sans-serif}header{background:#10233a;color:#fff}header div,main{margin:auto;width:min(1140px,92%)}header div,nav,.bar{display:flex;align-items:center;gap:13px;flex-wrap:wrap}header div{padding:16px 0;justify-content:space-between}header strong{font-size:22px}small{font-size:16px}nav{border-bottom:1px solid #c5cbd0;padding:16px 0;margin-bottom:30px}button,select{cursor:pointer;border:1px solid #a6b1b7;border-radius:7px;background:white;color:#10233a;padding:11px 17px;font:600 18px Arial}button[aria-pressed=true],button.primary{color:white;background:#133357;border-color:#133357}button:hover,select:hover{box-shadow:0 0 0 2px #ef7837}button:focus-visible,select:focus-visible{outline:4px solid #d97937;outline-offset:3px}h1{font-size:clamp(30px,4vw,52px);letter-spacing:-1px;line-height:1.17;margin:0 0 22px}h2{font-size:25px;margin:0 0 12px}p{margin:10px 0 18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:20px 0}.paper{background:white;border-top:5px solid #153657;padding:24px;min-width:0}.label{color:#a43e0d;font-weight:bold;font-size:17px;letter-spacing:1px;margin:10px 0}table{width:100%;text-align:left;border-collapse:collapse}th,td{border-bottom:1px solid #dce0e4;padding:10px 6px}th{font-size:17px;color:#495768}pre{font:18px/1.55 Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;background:#11273f;color:#fff;border-radius:6px}mark{background:#ffd7a0;color:#10233a}.ok{color:#036550;font-weight:bold}.bad{color:#ad3513;font-weight:bold}main{padding-bottom:40px}.note{border-left:4px solid #e87439;padding-left:18px;font-weight:600}footer{padding:14px 0;margin-top:22px;border-top:1px solid #bbc6ca;color:#4c5c6c;font-size:16px}#reset{margin-left:auto}label{font-size:18px;font-weight:bold}select{margin-left:6px}summary{cursor:pointer;font-weight:bold;color:#154b7c}[hidden]{display:none!important}@media(max-width:830px){.two{grid-template-columns:1fr}body{font-size:17px}button,select,pre{font-size:16px}.paper{padding:15px}nav{gap:8px}}
-</style>
-<header><div><strong>My Grades</strong><small>FPTU &nbsp; / &nbsp; SAST and Secure Coding &nbsp; / &nbsp; Fictional records</small></div></header>
-<main>
-<nav aria-label="Workshop sections"><button data-id="vote">1. Review the PR</button><button data-id="report">2. Read the alerts</button><button data-id="tests">3. Compare tests</button><button data-id="query">4. My Grades</button><button id="reset">Reset</button></nav>
-<section id="vote"><div class="label">PULL REQUEST #17</div><h1>Would you approve My Grades?</h1><p>Students may only see their own grades for the selected term.</p>
-<div class="two"><article class="paper"><h2>Developer update</h2><p>The team now passes values as query parameters. No warnings remain in this classroom scenario.</p><p class="ok">1 of 1 tests passed</p></article><article class="paper"><h2>The only test</h2><p>An signs in and selects FA26.</p><pre>Check that the response includes
-NWC204 with a score of 8.5.</pre></article></div>
-<p class="note">Vote by raising your hand. What evidence would change your vote?</p></section>
-<section id="report" hidden><div class="label">BEFORE THE CHANGE</div><h1>Two alerts with the same severity</h1>
-<p>These examples use a fictional rule in a Semgrep-style report. They are separate from the live CI check.</p>
-<div class="bar"><button id="ca">A. Grades</button><button id="cb">B. GradeSummary</button></div>
-<div class="two"><article class="paper"><h2>Rule details</h2><pre id="record"></pre></article><article class="paper"><h2>Developer context</h2><p id="context"></p><button class="primary" id="why">Reveal the review</button><p id="reason" role="status" hidden></p></article></div>
-<p class="note">Request a change, explain a false positive or ask for more context. What evidence matters?</p></section>
-<section id="tests" hidden><div class="label">TWO FIXED RESPONSES</div><h1>Does An see just one grade?</h1>
-<div class="bar"><button id="one">Result 1</button><button id="two">Result 2</button></div>
-<div class="two"><article class="paper"><h2>An selects FA26</h2><table><thead><tr><th>Course</th><th>Score</th></tr></thead><tbody id="result"></tbody></table><p>An scored 8.5. Binh scored 6.0.</p></article>
-<article class="paper"><h2>Predict the outcome</h2><p>Test 1. Does the response include NWC204 with 8.5?</p><p>Test 2. Is NWC204 with 8.5 the only row?</p><button id="run" class="primary">Run both tests</button><div role="status" id="verdict"></div></article></div>
-<p class="note">If both students scored 8.5, why would the number of rows still matter?</p></section>
-<section id="query" hidden><div class="label">SIMULATED GRADEBOOK</div><h1>Whose grades should appear?</h1><div class="bar">
-<label>Session <select id="who"><option value="SV01">An (SV01)</option><option value="SV02">Binh (SV02)</option><option value="">Signed out</option></select></label><label>Term <select id="term"><option>FA26</option><option>SU26</option><option value="other">Unknown term</option></select></label><button class="primary" id="show">Show results</button></div>
-<div class="two"><article class="paper"><h2>Sample records</h2><table><thead><tr><th>Student ID</th><th>Term</th><th>Course</th><th>Score</th></tr></thead><tbody id="data"></tbody></table></article><article class="paper"><h2>Expected response</h2><div id="out" role="status"></div></article></div>
-<details id="details"><summary>Show the sample query</summary><pre>SELECT course, score FROM grades
-WHERE student_id = <mark>?</mark> AND term = <mark>?</mark></pre><p>The server checks access and term eligibility. It binds the verified student ID first and the term second.</p></details></section>
-<footer>Offline classroom simulation. The browser uses fixed records. It does not contact the university, run a SAST engine or connect to a database.</footer></main>
-<script>
-const el=id=>document.getElementById(id),tabs=[...document.querySelectorAll('[data-id]')],data=[['SV01','FA26','NWC204',8.5],['SV02','FA26','NWC204',6],['SV01','SU26','PRF192',7]];
-function paint(id,list){let b=el(id);b.replaceChildren();for(const row of list){let tr=b.insertRow();for(const x of row)tr.insertCell().textContent=typeof x==='number'?x.toFixed(1):x}}
-function press(b,on){b.setAttribute('aria-pressed',String(on))}
-function go(id){for(let b of tabs){press(b,b.dataset.id===id);el(b.dataset.id).hidden=b.dataset.id!==id}}
-tabs.forEach(b=>b.onclick=()=>go(b.dataset.id));paint('data',data);
-function alertDemo(i){press(el('ca'),!i);press(el('cb'),!!i);el('record').textContent='check_id        class.sql-concat\npath            '+(i?'GradeSummary':'Grades')+'\nstart.line      '+(i?'32':'18')+'\nextra.severity  HIGH\n\nextra.message\nExternal data may be part of the SQL text.';el('context').textContent=i?'Both SQL fragments are fixed constants. All changing values are passed as parameters.':'The team appends the term selected in the UI directly to the SQL text.';el('reason').hidden=true;el('why').hidden=false;el('why').onclick=()=>{el('why').hidden=true;el('reason').hidden=false;el('reason').textContent=i?'False positive in this scenario. The team controls both fragments and binds all variable data separately.':'Request a change. Keep the SQL structure fixed, bind the term separately and check the allowed terms.'}}
-el('ca').onclick=()=>alertDemo(0);el('cb').onclick=()=>alertDemo(1);
-function fixture(n){let rows=data.slice(0,n).map(r=>r.slice(2));paint('result',rows);press(el('one'),n===1);press(el('two'),n===2);el('verdict').replaceChildren();el('run').onclick=()=>{el('verdict').replaceChildren();const contains=rows.some(([c,g])=>c==='NWC204'&&g===8.5);[contains,contains&&rows.length===1].forEach((v,i)=>{let p=document.createElement('p');p.textContent='Test '+(i+1)+' — '+(v?'Pass':'Fail');p.className=v?'ok':'bad';el('verdict').append(p)})}}
-el('one').onclick=()=>fixture(1);el('two').onclick=()=>fixture(2);
-function clear(){el('out').textContent='Predict the response, then select Show results.'}
-el('who').onchange=el('term').onchange=clear;
-el('show').onclick=()=>{let id=el('who').value,t=el('term').value,o=el('out');if(!id){o.textContent='Denied. Sign in first. No grades returned.';return}if(!['FA26','SU26'].includes(t)){o.textContent='Rejected. Unknown term.';return}let rows=data.filter(r=>r[0]===id&&r[1]===t);o.textContent=rows.length?'Success. '+rows.map(r=>r[2]+'  •  '+r[3].toFixed(1)).join(', '):'Success. No grades for this term.'}
-function reset(){go('vote');alertDemo(0);fixture(1);el('who').selectedIndex=el('term').selectedIndex=0;clear();el('details').open=false}el('reset').onclick=reset;reset();
-</script></html>
-
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>My Grades • SAST and Secure Coding</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f4ef;
+      color: #10233a;
+      font:
+        20px/1.48 Arial,
+        sans-serif;
+    }
+    header {
+      background: #10233a;
+      color: #fff;
+    }
+    header div,
+    main {
+      margin: auto;
+      width: min(1140px, 92%);
+    }
+    header div,
+    nav,
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+    header div {
+      padding: 16px 0;
+      justify-content: space-between;
+    }
+    header strong {
+      font-size: 22px;
+    }
+    small {
+      font-size: 16px;
+    }
+    nav {
+      border-bottom: 1px solid #c5cbd0;
+      padding: 16px 0;
+      margin-bottom: 30px;
+    }
+    button,
+    select {
+      cursor: pointer;
+      border: 1px solid #a6b1b7;
+      border-radius: 7px;
+      background: white;
+      color: #10233a;
+      padding: 11px 17px;
+      font: 600 18px Arial;
+    }
+    button[aria-pressed="true"],
+    button.primary {
+      color: white;
+      background: #133357;
+      border-color: #133357;
+    }
+    button:hover,
+    select:hover {
+      box-shadow: 0 0 0 2px #ef7837;
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 4px solid #d97937;
+      outline-offset: 3px;
+    }
+    h1 {
+      font-size: clamp(30px, 4vw, 52px);
+      letter-spacing: -1px;
+      line-height: 1.17;
+      margin: 0 0 22px;
+    }
+    h2 {
+      font-size: 25px;
+      margin: 0 0 12px;
+    }
+    p {
+      margin: 10px 0 18px;
+    }
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      margin: 20px 0;
+    }
+    .paper {
+      background: white;
+      border-top: 5px solid #153657;
+      padding: 24px;
+      min-width: 0;
+    }
+    .label {
+      color: #a43e0d;
+      font-weight: bold;
+      font-size: 17px;
+      letter-spacing: 1px;
+      margin: 10px 0;
+    }
+    table {
+      width: 100%;
+      text-align: left;
+      border-collapse: collapse;
+    }
+    th,
+    td {
+      border-bottom: 1px solid #dce0e4;
+      padding: 10px 6px;
+    }
+    th {
+      font-size: 17px;
+      color: #495768;
+    }
+    pre {
+      font:
+        18px/1.55 Menlo,
+        Consolas,
+        monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding: 20px;
+      background: #11273f;
+      color: #fff;
+      border-radius: 6px;
+    }
+    mark {
+      background: #ffd7a0;
+      color: #10233a;
+    }
+    .ok {
+      color: #036550;
+      font-weight: bold;
+    }
+    .bad {
+      color: #ad3513;
+      font-weight: bold;
+    }
+    main {
+      padding-bottom: 40px;
+    }
+    .note {
+      border-left: 4px solid #e87439;
+      padding-left: 18px;
+      font-weight: 600;
+    }
+    footer {
+      padding: 14px 0;
+      margin-top: 22px;
+      border-top: 1px solid #bbc6ca;
+      color: #4c5c6c;
+      font-size: 16px;
+    }
+    #reset {
+      margin-left: auto;
+    }
+    label {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    select {
+      margin-left: 6px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #154b7c;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 830px) {
+      .two {
+        grid-template-columns: 1fr;
+      }
+      body {
+        font-size: 17px;
+      }
+      button,
+      select,
+      pre {
+        font-size: 16px;
+      }
+      .paper {
+        padding: 15px;
+      }
+      nav {
+        gap: 8px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <strong>My Grades</strong
+      ><small
+        >FPTU &nbsp; / &nbsp; SAST and Secure Coding &nbsp; / &nbsp; Fictional
+        records</small
+      >
+    </div>
+  </header>
+  <main>
+    <nav aria-label="Workshop sections">
+      <button data-id="vote">1. Review the PR</button
+      ><button data-id="report">2. Read the alerts</button
+      ><button data-id="tests">3. Compare tests</button
+      ><button data-id="query">4. My Grades</button
+      ><button id="reset">Reset</button>
+    </nav>
+    <section id="vote">
+      <div class="label">PULL REQUEST #17</div>
+      <h1>Would you approve My Grades?</h1>
+      <p>Students may only see their own grades for the selected term.</p>
+      <div class="two">
+        <article class="paper">
+          <h2>Developer update</h2>
+          <p>
+            The team now passes values as query parameters. No warnings remain
+            in this classroom scenario.
+          </p>
+          <p class="ok">1 of 1 tests passed</p>
+        </article>
+        <article class="paper">
+          <h2>The only test</h2>
+          <p>An signs in and selects FA26.</p>
+          <pre>
+Check that the response includes
+NWC204 with a score of 8.5.</pre
+          >
+        </article>
+      </div>
+      <p class="note">
+        Vote by raising your hand. What evidence would change your vote?
+      </p>
+    </section>
+    <section id="report" hidden>
+      <div class="label">BEFORE THE CHANGE</div>
+      <h1>Two alerts with the same severity</h1>
+      <p>
+        These examples use a fictional rule in a Semgrep-style report. They are
+        separate from the live CI check.
+      </p>
+      <div class="bar">
+        <button id="ca">A. Grades</button
+        ><button id="cb">B. GradeSummary</button>
+      </div>
+      <div class="two">
+        <article class="paper">
+          <h2>Rule details</h2>
+          <pre id="record"></pre>
+        </article>
+        <article class="paper">
+          <h2>Developer context</h2>
+          <p id="context"></p>
+          <button class="primary" id="why">Reveal the review</button>
+          <p id="reason" role="status" hidden></p>
+        </article>
+      </div>
+      <p class="note">
+        Request a change, explain a false positive or ask for more context. What
+        evidence matters?
+      </p>
+    </section>
+    <section id="tests" hidden>
+      <div class="label">TWO FIXED RESPONSES</div>
+      <h1>Does An see just one grade?</h1>
+      <div class="bar">
+        <button id="one">Result 1</button><button id="two">Result 2</button>
+      </div>
+      <div class="two">
+        <article class="paper">
+          <h2>An selects FA26</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="result"></tbody>
+          </table>
+          <p>An scored 8.5. Binh scored 6.0.</p>
+        </article>
+        <article class="paper">
+          <h2>Predict the outcome</h2>
+          <p>Test 1. Does the response include NWC204 with 8.5?</p>
+          <p>Test 2. Is NWC204 with 8.5 the only row?</p>
+          <button id="run" class="primary">Run both tests</button>
+          <div role="status" id="verdict"></div>
+        </article>
+      </div>
+      <p class="note">
+        If both students scored 8.5, why would the number of rows still matter?
+      </p>
+    </section>
+    <section id="query" hidden>
+      <div class="label">SIMULATED GRADEBOOK</div>
+      <h1>Whose grades should appear?</h1>
+      <div class="bar">
+        <label
+          >Session
+          <select id="who">
+            <option value="SV01">An (SV01)</option>
+            <option value="SV02">Binh (SV02)</option>
+            <option value="">Signed out</option>
+          </select></label
+        ><label
+          >Term
+          <select id="term">
+            <option>FA26</option>
+            <option>SU26</option>
+            <option value="other">Unknown term</option>
+          </select></label
+        ><button class="primary" id="show">Show results</button>
+      </div>
+      <div class="two">
+        <article class="paper">
+          <h2>Sample records</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Term</th>
+                <th>Course</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="data"></tbody>
+          </table>
+        </article>
+        <article class="paper">
+          <h2>Expected response</h2>
+          <div id="out" role="status"></div>
+        </article>
+      </div>
+      <details id="details">
+        <summary>Show the sample query</summary>
+        <pre>SELECT course, score FROM grades
+WHERE student_id = <mark>?</mark> AND term = <mark>?</mark></pre>
+        <p>
+          The server checks access and term eligibility. It binds the verified
+          student ID first and the term second.
+        </p>
+      </details>
+    </section>
+    <footer>
+      Offline classroom simulation. The browser uses fixed records. It does not
+      contact the university, run a SAST engine or connect to a database.
+    </footer>
+  </main>
+  <script>
+    const el = (id) => document.getElementById(id),
+      tabs = [...document.querySelectorAll("[data-id]")],
+      data = [
+        ["SV01", "FA26", "NWC204", 8.5],
+        ["SV02", "FA26", "NWC204", 6],
+        ["SV01", "SU26", "PRF192", 7],
+      ];
+    function paint(id, list) {
+      let b = el(id);
+      b.replaceChildren();
+      for (const row of list) {
+        let tr = b.insertRow();
+        for (const x of row)
+          tr.insertCell().textContent =
+            typeof x === "number" ? x.toFixed(1) : x;
+      }
+    }
+    function press(b, on) {
+      b.setAttribute("aria-pressed", String(on));
+    }
+    function go(id) {
+      for (let b of tabs) {
+        press(b, b.dataset.id === id);
+        el(b.dataset.id).hidden = b.dataset.id !== id;
+      }
+    }
+    tabs.forEach((b) => (b.onclick = () => go(b.dataset.id)));
+    paint("data", data);
+    function alertDemo(i) {
+      press(el("ca"), !i);
+      press(el("cb"), !!i);
+      el("record").textContent =
+        "check_id        class.sql-concat\npath            " +
+        (i ? "GradeSummary" : "Grades") +
+        "\nstart.line      " +
+        (i ? "32" : "18") +
+        "\nextra.severity  HIGH\n\nextra.message\nExternal data may be part of the SQL text.";
+      el("context").textContent = i
+        ? "Both SQL fragments are fixed constants. All changing values are passed as parameters."
+        : "The team appends the term selected in the UI directly to the SQL text.";
+      el("reason").hidden = true;
+      el("why").hidden = false;
+      el("why").onclick = () => {
+        el("why").hidden = true;
+        el("reason").hidden = false;
+        el("reason").textContent = i
+          ? "False positive in this scenario. The team controls both fragments and binds all variable data separately."
+          : "Request a change. Keep the SQL structure fixed, bind the term separately and check the allowed terms.";
+      };
+    }
+    el("ca").onclick = () => alertDemo(0);
+    el("cb").onclick = () => alertDemo(1);
+    function fixture(n) {
+      let rows = data.slice(0, n).map((r) => r.slice(2));
+      paint("result", rows);
+      press(el("one"), n === 1);
+      press(el("two"), n === 2);
+      el("verdict").replaceChildren();
+      el("run").onclick = () => {
+        el("verdict").replaceChildren();
+        const contains = rows.some(([c, g]) => c === "NWC204" && g === 8.5);
+        [contains, contains && rows.length === 1].forEach((v, i) => {
+          let p = document.createElement("p");
+          p.textContent = "Test " + (i + 1) + " — " + (v ? "Pass" : "Fail");
+          p.className = v ? "ok" : "bad";
+          el("verdict").append(p);
+        });
+      };
+    }
+    el("one").onclick = () => fixture(1);
+    el("two").onclick = () => fixture(2);
+    function clear() {
+      el("out").textContent = "Predict the response, then select Show results.";
+    }
+    el("who").onchange = el("term").onchange = clear;
+    el("show").onclick = () => {
+      let id = el("who").value,
+        t = el("term").value,
+        o = el("out");
+      if (!id) {
+        o.textContent = "Denied. Sign in first. No grades returned.";
+        return;
+      }
+      if (!["FA26", "SU26"].includes(t)) {
+        o.textContent = "Rejected. Unknown term.";
+        return;
+      }
+      let rows = data.filter((r) => r[0] === id && r[1] === t);
+      o.textContent = rows.length
+        ? "Success. " +
+          rows.map((r) => r[2] + "  •  " + r[3].toFixed(1)).join(", ")
+        : "Success. No grades for this term.";
+    };
+    function reset() {
+      go("vote");
+      alertDemo(0);
+      fixture(1);
+      el("who").selectedIndex = el("term").selectedIndex = 0;
+      clear();
+      el("details").open = false;
+    }
+    el("reset").onclick = reset;
+    reset();
+  </script>
+</html>
