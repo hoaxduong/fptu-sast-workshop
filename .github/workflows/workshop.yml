@@ -21,6 +21,7 @@ jobs:
 
   conventions:
     name: Ruff and Semgrep
+    if: github.event_name == 'pull_request' || github.ref_name != 'main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
