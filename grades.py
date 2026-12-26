@@ -1,5 +1,6 @@
 """Read grades for the authenticated student in a selected teaching term."""
 
+from decimal import Decimal
 from sqlite3 import Connection
 
 from fixtures import Session
@@ -20,4 +21,5 @@ def my_grades(
         raise ValueError("Unknown term.")
 
     student_id = session.student_id
-    return db.execute(GRADES_SQL, (student_id, term)).fetchall()
+    rows = db.execute(GRADES_SQL, (student_id, term)).fetchall()
+    return [(course, float(int(score))) for course, score in rows]
