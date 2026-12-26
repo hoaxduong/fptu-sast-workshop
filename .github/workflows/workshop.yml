@@ -1,0 +1,40 @@
+name: Workshop
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  behavior:
+    name: Gradebook tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - name: Compare the two assertions
+        run: python3 compare.py >> "$GITHUB_STEP_SUMMARY"
+
+  conventions:
+    name: Ruff and Semgrep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Install classroom tools
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements-dev.txt
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Check code style
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Show the approved query pattern
+        run: python3 tools/evidence.py

@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "Workshop: compare assertions", "type": "process", "command": "python3", "args": ["compare.py"], "problemMatcher": []},
+    {"label": "Workshop: gradebook tests", "type": "process", "command": "python3", "args": ["-m","unittest","-v"], "problemMatcher": []},
+    {"label": "Workshop: Semgrep evidence", "type": "process", "command": "${workspaceFolder}/.venv/bin/python", "args": ["tools/evidence.py"], "problemMatcher": []}
+  ]
+}
