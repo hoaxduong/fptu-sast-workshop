@@ -39,3 +39,36 @@ jobs:
           ruff format --check .
       - name: Show the approved query pattern
         run: python3 tools/evidence.py
+
+  review-exercise:
+    name: SQL injection review (simulation)
+    if: github.event_name == 'pull_request' && github.head_ref == 'lesson/grade-query'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Present a fictional finding for classroom discussion
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'REPORT'
+          ## Simulation only · SQL injection review
+
+          **Decision requested:** Would you block this change?
+
+          | Field | Classroom scenario |
+          | --- | --- |
+          | Reference | DEMO-001 · CWE-89 |
+          | Fictional alert | A student identifier or term may change the SQL statement. |
+          | Review location | `grades.py` · `my_grades` |
+          | Evidence | Compare both arguments to `db.execute` with `test_grade_query.py`. |
+
+          ### Questions for the reviewer
+
+          1. Which argument contains the SQL statement? Where are the two values?
+          2. What does the mock verify? What does the SQLite test verify?
+          3. Would a passing binding test alone establish who may read the grades?
+
+          This job deliberately fails on every run of this lesson branch. It runs no scanner.
+          The alert is fictional and independent of CodeQL, SonarQube Cloud and Semgrep.
+          REPORT
+          echo "::error file=grades.py,line=23,title=SIMULATION ONLY · DEMO-001::SQL injection review exercise. Are both values bound separately? No real scanner finding."
+          exit 1
