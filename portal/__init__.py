@@ -7,7 +7,7 @@ from pathlib import Path
 from flask import Flask
 from flask_wtf.csrf import CSRFProtect
 
-from portal import auth, db, grades
+from portal import auth, db, grades, records
 
 csrf = CSRFProtect()
 
@@ -27,4 +27,5 @@ def create_app(config: dict | None = None) -> Flask:
     db.init_app(app)
     app.register_blueprint(auth.bp)
     app.register_blueprint(grades.bp)
+    app.register_blueprint(records.bp)
     return app
